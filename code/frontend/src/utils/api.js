@@ -18,6 +18,14 @@ async function request(path, options = {}) {
       const body = await res.json();
       detail = body.detail || detail;
     } catch {}
+    // Attach Retry-After seconds for 429 responses so callers can surface it
+    if (res.status === 429) {
+      const retryAfter = res.headers.get("Retry-After");
+      const err = new Error(detail);
+      err.retryAfter = retryAfter ? parseInt(retryAfter, 10) : 60;
+      err.status = 429;
+      throw err;
+    }
     throw new Error(detail);
   }
   return res.json();
@@ -352,3 +360,19 @@ export async function activateMLModel(modelId) {
   return request(`/api/ml-models/${modelId}/activate`, { method: "PUT" });
 }
 
+// ── AI Agent ───────────────────────────────────────────────────────────────────
+
+/**
+ * Calls the Claude-powered clinical AI agent to analyze a PAR score.
+ * The agent runs a multi-step tool-use loop (identify → lookup → summarize).
+ *
+ * @param {Object} scoreData - PAR score fields + patient_name, visit_status, model_version
+ * @returns {Object} { reasoning_steps, final_summary, critical_components, priority_level, agent_model }
+ */
+export async function runAgentAnalysis(scoreData) {
+  return request("/api/agent/analyze", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(scoreData),
+  });
+}

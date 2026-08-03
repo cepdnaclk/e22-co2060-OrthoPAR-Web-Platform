@@ -27,3 +27,4 @@ aiofiles==24.1.0
 boto3==1.33.13
 setuptools
 google-auth>=2.22.0
+google-genai>=0.2.0

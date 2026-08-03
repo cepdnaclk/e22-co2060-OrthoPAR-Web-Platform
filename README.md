@@ -1,5 +1,7 @@
 # Clinical Automated PAR Index System
 
+[📺 Watch the Video Demonstration here](https://youtu.be/placeholder-demo-link)
+
 The **Clinical Automated PAR Index System** is a robust, web based software platform designed to automate the calculation of the Peer Assessment Rating (PAR) Index for orthodontic treatment. It replaces the conventional manual scoring process, which is time consuming, labor intensive, and subject to examiner variability with an objective, machine-learning powered solution suitable for real world clinical environments.
 
 The platform supports the complete clinical workflow, including:
@@ -234,7 +236,7 @@ This runs the complete user workflow: Register → Login → Create Patient → 
 
 ## 🤖 AI Agent Architecture
 
-OrthoPAR includes a real AI Agent (not just a chatbot) built using the **Anthropic Claude API with tool use**, integrated into the clinical reporting workflow.
+OrthoPAR includes a real AI Agent (not just a chatbot) built using the **Google Gemini API with tool use**, integrated into the clinical reporting workflow.
 
 ### How It Works
 
@@ -243,7 +245,7 @@ The agent is exposed at `POST /api/agent/analyze` and runs a **genuine multi-ste
 ```
 PAR Score Data
      ↓
-[Claude receives scores + 3 available tools]
+[Gemini receives scores + 3 available tools]
      ↓
 Step 1: identify_critical_components(scores)
         → Evaluates all 8 PAR sub-scores against clinical thresholds
@@ -264,7 +266,7 @@ Final: Agent returns reasoning trace + clinical summary to the UI
 
 | Property | Evidence |
 |---|---|
-| **Tool Use** | Claude calls Python-backed tools; not simulated |
+| **Tool Use** | Gemini calls Python-backed tools; not simulated |
 | **Autonomous Decision-Making** | The LLM decides *which* tools to call and *in what order* |
 | **Multi-Step Reasoning** | Each tool call's output informs the next (sequential reasoning) |
 | **Variable Planning** | If 3 components are flagged, 3 guidance lookups happen; if 0, it skips straight to summary |
@@ -280,10 +282,10 @@ Final: Agent returns reasoning trace + clinical summary to the UI
 
 ### Setup
 
-Add your Anthropic API key to `code/backend/.env`:
+Add your Google Gemini API key to `code/backend/.env`:
 
 ```bash
-ANTHROPIC_API_KEY=sk-ant-...
+GEMINI_API_KEY=AIzaSy...
 ```
 
 The agent is triggered from the Reports page via the **"Generate AI Report"** button.
@@ -322,7 +324,7 @@ The core concept — automating PAR Index calculation from 3D dental scans — r
 | **Storage** | PostgreSQL only | PostgreSQL + SQLite hybrid | SQLite used for local development; PostgreSQL in production Docker — eliminates environment friction for evaluators |
 | **3D Scan Upload** | Direct S3 upload | Presigned URL + fallback local | Allows the platform to work without AWS credentials; gracefully degrades to local file storage |
 | **Authentication** | JWT only | JWT + Google OAuth | Google OAuth significantly reduces registration friction for clinical users |
-| **AI Component** | ML landmark extraction only | ML pipeline **+** Claude AI Agent for clinical analysis | We added the agent layer to provide actionable clinical intelligence on top of the raw PAR scores — a natural extension of the original vision |
+| **AI Component** | ML landmark extraction only | ML pipeline **+** Google Gemini AI Agent for clinical analysis | We added the agent layer to provide actionable clinical intelligence on top of the raw PAR scores — a natural extension of the original vision |
 | **Model Management** | Static ML model | Hot-swappable model versioning via Admin UI | Allows iterative ML model improvement without server restarts, which is critical for a clinical production system |
 
 ---

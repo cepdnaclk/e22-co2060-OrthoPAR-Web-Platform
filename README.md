@@ -45,6 +45,7 @@ cd e22-co2060-OrthoPAR-Web-Platform
 # Create a .env file in the root directory for Docker
 echo "GOOGLE_CLIENT_ID=your-google-client-id.apps.googleusercontent.com" > .env
 echo "VITE_GOOGLE_CLIENT_ID=your-google-client-id.apps.googleusercontent.com" >> .env
+echo "GEMINI_API_KEY=AIzaSy..." >> .env
 
 # 3. Build and launch the full ecosystem in the background
 docker compose up -d --build
@@ -130,6 +131,7 @@ cp code/backend/.env.example code/backend/.env
 cp code/frontend/.env.example code/frontend/.env
 
 # Update code/backend/.env and code/frontend/.env with your GOOGLE_CLIENT_ID.
+# Also ensure GEMINI_API_KEY is set in code/backend/.env for the AI Agent.
 
 # (Optional) Override SQLite DB for testing
 echo "DATABASE_URL=sqlite:///./orthopar.db" > code/backend/.env

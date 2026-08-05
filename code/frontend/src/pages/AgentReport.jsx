@@ -216,9 +216,11 @@ export default function AgentReport({ scoreData, patientName, visitStatus }) {
   const [result, setResult] = useState(null);
   const [error, setError] = useState(null);
   const [retryIn, setRetryIn] = useState(0); // seconds remaining for rate-limit cooldown
+  const [totalCooldown, setTotalCooldown] = useState(60); // total initial cooldown seconds
   const countdownRef = useRef(null);
 
   function startCountdown(seconds) {
+    setTotalCooldown(seconds);
     setRetryIn(seconds);
     clearInterval(countdownRef.current);
     countdownRef.current = setInterval(() => {
@@ -322,11 +324,11 @@ export default function AgentReport({ scoreData, patientName, visitStatus }) {
           <div className="agent-cooldown-ring">
             <svg viewBox="0 0 44 44" className="agent-cooldown-svg">
               <circle cx="22" cy="22" r="18" className="agent-cooldown-track" />
-              <circle cx="22" cy="22" r="18" className="agent-cooldown-fill" />
+              <circle cx="22" cy="22" r="18" className="agent-cooldown-fill" style={{ animationDuration: `${totalCooldown}s` }} />
             </svg>
             <div className="agent-cooldown-number">{retryIn}s</div>
           </div>
-          <div className="agent-cooldown-label">Auto-retrying when cooldown expires…</div>
+          <div className="agent-cooldown-label">Ready to retry when cooldown expires…</div>
         </div>
       )}
 

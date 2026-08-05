@@ -1,7 +1,7 @@
 """
 agent.py — OrthoPAR Clinical AI Agent
 
-Implements a real AI Agent (Anthropic Claude) with tool use for analyzing
+Implements a real AI Agent (Google Gemini) with tool use for analyzing
 PAR Index scores. The agent decides which tools to call, in what order,
 based on the clinical data it receives — demonstrating genuine reasoning,
 multi-step decision-making, and planning.
@@ -37,9 +37,9 @@ router = APIRouter(prefix="/agent", tags=["AI Agent"])
 
 
 # ---------------------------------------------------------------------------
-# Rate Limiting (protects free-tier Anthropic API quotas)
+# Rate Limiting (protects free-tier Gemini API quotas)
 #
-# Free-tier limits for claude-3-5-haiku:
+# Free-tier limits for gemini-3.5-flash:
 #   - 50 RPM  (requests per minute)
 #   - 50,000 TPM (tokens per minute)
 #   - 5 RPD   (requests per day) on the very first free tier
@@ -54,6 +54,8 @@ RATE_LIMIT_GLOBAL_RPM   = int(os.getenv("AGENT_GLOBAL_RPM", "10")) # global cap
 _WINDOW_SECONDS = 60
 
 # Sliding-window stores: user_id -> deque of UNIX timestamps
+# Note: In-memory state is per-process. For multi-worker deployments,
+# this should be migrated to a centralized store like Redis.
 _user_timestamps: dict[str, deque] = {}
 _global_timestamps: deque = deque()
 
@@ -332,13 +334,13 @@ def lookup_treatment_guidance(component: str, severity: str) -> dict:
 
 def draft_clinical_summary(findings: list, final_score: int, patient_name: str, visit_status: str) -> dict:
     """Synthesizes all collected tool findings into a final prioritized clinical summary."""
-    high_priority = [f for f in findings if "High Priority" in f.get("urgency", "")]
-    moderate_priority = [f for f in findings if "Moderate" in f.get("urgency", "") or "Priority" in f.get("urgency", "")]
+    has_severe = any(f.get("severity") == "severe" for f in findings)
+    has_moderate = any(f.get("severity") == "moderate" for f in findings)
 
-    if high_priority:
+    if has_severe:
         priority_level = "High Priority"
         priority_icon = "URGENT"
-    elif moderate_priority:
+    elif has_moderate:
         priority_level = "Moderate Priority"
         priority_icon = "ATTENTION"
     else:
@@ -372,7 +374,7 @@ def draft_clinical_summary(findings: list, final_score: int, patient_name: str, 
         "priority_level": priority_level,
         "summary": summary_text,
         "action_items_count": len(action_items),
-        "high_priority_findings": len(high_priority),
+        "high_priority_findings": sum(1 for f in findings if f.get("severity") == "severe"),
     }
 
 
@@ -523,7 +525,7 @@ async def analyze_par_with_agent(
     final_summary = ""
     critical_components = []
     priority_level = "Routine Monitoring"
-    agent_model_used = "gemini-1.5-flash"
+    agent_model_used = "gemini-3.5-flash"
     max_iterations = 6   # 4 turns is typical (identify + N lookups + summary); 6 is a safe ceiling
 
     chat = client.chats.create(

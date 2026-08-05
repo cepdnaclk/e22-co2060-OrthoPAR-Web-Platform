@@ -21,8 +21,9 @@ async function request(path, options = {}) {
     // Attach Retry-After seconds for 429 responses so callers can surface it
     if (res.status === 429) {
       const retryAfter = res.headers.get("Retry-After");
+      const parsed = retryAfter ? Number.parseInt(retryAfter, 10) : NaN;
       const err = new Error(detail);
-      err.retryAfter = retryAfter ? parseInt(retryAfter, 10) : 60;
+      err.retryAfter = Number.isFinite(parsed) ? parsed : 60;
       err.status = 429;
       throw err;
     }

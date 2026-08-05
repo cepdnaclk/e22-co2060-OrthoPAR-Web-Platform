@@ -423,7 +423,7 @@
   stroke: #ef4444;
   stroke-width: 3;
   stroke-dasharray: 113;
-  animation: agentCooldown 60s linear forwards;
+  animation: agentCooldown linear forwards;
 }
 .agent-cooldown-number {
   position: absolute;

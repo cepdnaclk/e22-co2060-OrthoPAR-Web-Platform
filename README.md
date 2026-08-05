@@ -1,6 +1,6 @@
 # Clinical Automated PAR Index System
 
-[📺 Watch the Video Demonstration here](https://youtu.be/placeholder-demo-link)
+[📺 Watch the Video Demonstration here]([https://youtu.be/placeholder-demo-link](https://drive.google.com/file/d/14BnqnRKs7cyZICCvw4xe05cZ-A8VZlLE/view?usp=sharing))
 
 The **Clinical Automated PAR Index System** is a robust, web based software platform designed to automate the calculation of the Peer Assessment Rating (PAR) Index for orthodontic treatment. It replaces the conventional manual scoring process, which is time consuming, labor intensive, and subject to examiner variability with an objective, machine-learning powered solution suitable for real world clinical environments.
 

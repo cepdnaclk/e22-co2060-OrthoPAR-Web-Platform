@@ -28,6 +28,18 @@ Built to transition existing research prototypes into a production ready system,
 
 ---
 
+## 🛠️ Tech Stack
+
+- **Frontend:** React (Vite), Node.js (v18+)
+- **Backend:** Python 3.12, FastAPI, Uvicorn
+- **Database:** PostgreSQL (Production) / SQLite (Local Development)
+- **Machine Learning:** TensorFlow (for 3D mesh spatial recognition), Trimesh
+- **AI Agent:** Google Gemini API (gemini-3.5-flash)
+- **Storage:** AWS S3 (with local file fallback)
+- **Infrastructure:** Docker, Docker Compose
+
+---
+
 ## 🚀 Docker Deployment (Recommended)
 
 The platform is fully containerized across three isolated networks to eliminate OS and Python version discrepancies. This is the **strongly recommended** approach for both local visualization and production mapping.

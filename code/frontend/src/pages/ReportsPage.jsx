@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { getPatientReport } from "../utils/api";
 import { C, getScoreStatus, STATUS_COLORS } from "../utils/constants.js";
 import MedicalReport from "./MedicalReport";
+import AgentReport from "./AgentReport";
 import "./ReportsPage.css";
 
 // ─── Small helpers ────────────────────────────────────────────────────────────
@@ -155,6 +156,7 @@ function ReportsPage({ patientId, viewMode, onBack }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [expandedVisit, setExpandedVisit] = useState(null);
+  const [showAgent, setShowAgent] = useState(false);
   const reportRef = React.useRef();
 
   const handlePrint = () => {
@@ -256,9 +258,39 @@ function ReportsPage({ patientId, viewMode, onBack }) {
   };
   const age = calcAge(patient.date_of_birth);
 
+  const latestScored = [...report.visits].reverse().find(v => v.score_details);
+
   return (
     <>
-      <div className="content fade-in rpt-controls" style={{ padding: "24px 28px", overflowY: "auto" }}>
+      <div className="content fade-in rpt-controls" style={{ padding: "24px 28px", overflowY: "auto", display: showAgent ? "block" : "none" }}>
+        <button
+            onClick={() => setShowAgent(false)}
+            style={{
+              alignSelf: "flex-start",
+              display: "inline-flex", alignItems: "center", gap: 6,
+              fontSize: 13, fontWeight: 600, color: "#6366F1",
+              background: "#EEF2FF", border: "1px solid #C7D2FE",
+              borderRadius: 8, padding: "7px 14px", cursor: "pointer",
+              transition: "all 0.15s",
+              marginBottom: 16
+            }}
+            onMouseEnter={e => { e.currentTarget.style.background = "#6366F1"; e.currentTarget.style.color = "white"; }}
+            onMouseLeave={e => { e.currentTarget.style.background = "#EEF2FF"; e.currentTarget.style.color = "#6366F1"; }}
+          >
+            ← Back to Patient Report
+          </button>
+        {latestScored ? (
+          <AgentReport
+            scoreData={latestScored.score_details}
+            patientName={patient.name}
+            visitStatus={latestScored.status}
+          />
+        ) : (
+          <div style={{ textAlign: "center", padding: 40, color: "#64748b" }}>No PAR score available for AI Analysis.</div>
+        )}
+      </div>
+
+      <div className="content fade-in rpt-controls" style={{ padding: "24px 28px", overflowY: "auto", display: showAgent ? "none" : "block" }}>
       <style>{`
         @keyframes spin { to { transform: rotate(360deg); } }
         .rpt-section { margin-bottom: 28px; }
@@ -306,6 +338,24 @@ function ReportsPage({ patientId, viewMode, onBack }) {
               <line x1="16" y1="17" x2="8" y2="17" />
             </svg>
             Export PDF
+          </button>
+          <button
+            onClick={() => setShowAgent(true)}
+            style={{
+              display: "inline-flex", alignItems: "center", gap: 8,
+              fontSize: 13, fontWeight: 600, color: "white",
+              background: "linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)",
+              border: "none", borderRadius: 8, padding: "8px 16px", cursor: "pointer",
+              transition: "transform 0.15s",
+              boxShadow: "0 2px 4px rgba(99,102,241,0.2)"
+            }}
+            onMouseEnter={e => { e.currentTarget.style.transform = "translateY(-1px)"; }}
+            onMouseLeave={e => { e.currentTarget.style.transform = "translateY(0)"; }}
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" />
+            </svg>
+            AI Analysis
           </button>
           <div>
             <h1 style={{ fontSize: 22, fontWeight: 700, margin: 0, color: C.text }}>
@@ -733,7 +783,6 @@ function ReportsPage({ patientId, viewMode, onBack }) {
         )}
       </div>
     </div>
-
       {/* HIDDEN PRINT COMPONENT */}
       <div className="print-only">
         <style>{`

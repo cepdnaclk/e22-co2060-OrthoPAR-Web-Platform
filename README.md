@@ -1,5 +1,7 @@
 # Clinical Automated PAR Index System
 
+[📺 Watch the Video Demonstration here](https://youtu.be/placeholder-demo-link)
+
 The **Clinical Automated PAR Index System** is a robust, web based software platform designed to automate the calculation of the Peer Assessment Rating (PAR) Index for orthodontic treatment. It replaces the conventional manual scoring process, which is time consuming, labor intensive, and subject to examiner variability with an objective, machine-learning powered solution suitable for real world clinical environments.
 
 The platform supports the complete clinical workflow, including:
@@ -43,6 +45,7 @@ cd e22-co2060-OrthoPAR-Web-Platform
 # Create a .env file in the root directory for Docker
 echo "GOOGLE_CLIENT_ID=your-google-client-id.apps.googleusercontent.com" > .env
 echo "VITE_GOOGLE_CLIENT_ID=your-google-client-id.apps.googleusercontent.com" >> .env
+echo "GEMINI_API_KEY=AIzaSy..." >> .env
 
 # 3. Build and launch the full ecosystem in the background
 docker compose up -d --build
@@ -128,6 +131,7 @@ cp code/backend/.env.example code/backend/.env
 cp code/frontend/.env.example code/frontend/.env
 
 # Update code/backend/.env and code/frontend/.env with your GOOGLE_CLIENT_ID.
+# Also ensure GEMINI_API_KEY is set in code/backend/.env for the AI Agent.
 
 # (Optional) Override SQLite DB for testing
 echo "DATABASE_URL=sqlite:///./orthopar.db" > code/backend/.env
@@ -228,4 +232,129 @@ This runs the complete user workflow: Register → Login → Create Patient → 
         │   └── ThreeViewer.jsx  # Complex Auto-Scaling Three.js STL & Pointcloud grid
         ├── pages/           # Dedicated analytical workflows (Dashboard, Studio, Auth)
         └── utils/api.js     # Axios/Fetch bindings synchronizing UI to backend
+```
+
+---
+
+## 🤖 AI Agent Architecture
+
+OrthoPAR includes a real AI Agent (not just a chatbot) built using the **Google Gemini API with tool use**, integrated into the clinical reporting workflow.
+
+### How It Works
+
+The agent is exposed at `POST /api/agent/analyze` and runs a **genuine multi-step reasoning loop**:
+
+```
+PAR Score Data
+     ↓
+[Gemini receives scores + 3 available tools]
+     ↓
+Step 1: identify_critical_components(scores)
+        → Evaluates all 8 PAR sub-scores against clinical thresholds
+        → Returns: which components are severe / moderate / normal
+     ↓
+Step 2: lookup_treatment_guidance(component, severity)   ← Called N times
+        → For EACH flagged component, retrieves clinical guidance
+        → Returns: recommendation, monitoring protocol, urgency level
+     ↓
+Step 3: draft_clinical_summary(all_findings)
+        → Synthesizes ALL findings into a prioritized action plan
+        → Returns: priority level + structured clinical summary
+     ↓
+Final: Agent returns reasoning trace + clinical summary to the UI
+```
+
+### Why This Is a Real Agent
+
+| Property | Evidence |
+|---|---|
+| **Tool Use** | Gemini calls Python-backed tools; not simulated |
+| **Autonomous Decision-Making** | The LLM decides *which* tools to call and *in what order* |
+| **Multi-Step Reasoning** | Each tool call's output informs the next (sequential reasoning) |
+| **Variable Planning** | If 3 components are flagged, 3 guidance lookups happen; if 0, it skips straight to summary |
+| **Not a Single-Prompt Wrapper** | The agent loop runs up to 12 iterations with real tool dispatch |
+
+### Agent Tools
+
+| Tool | Description |
+|---|---|
+| `identify_critical_components` | Flags PAR sub-scores exceeding clinical severity thresholds |
+| `lookup_treatment_guidance` | Retrieves evidence-based orthodontic treatment guidance per component |
+| `draft_clinical_summary` | Synthesizes all findings into a prioritized clinical action plan |
+
+### Setup
+
+Add your Google Gemini API key to `code/backend/.env`:
+
+```bash
+GEMINI_API_KEY=AIzaSy...
+```
+
+The agent is triggered from the Reports page via the **"Generate AI Report"** button.
+
+---
+
+## 🔮 Future Plans
+
+The following enhancements are planned for the next phase of development:
+
+### AI Agent Enhancements
+- **Agent Memory Across Sessions**: Store previous agent analyses in the database so the agent can reference prior visit findings and detect treatment progression intelligently
+- **Multi-Visit Reasoning**: Give the agent access to the patient's full visit history, enabling trend-aware clinical insights (e.g., "Overjet has worsened since last visit — escalate treatment")
+- **Expanded Tool Set**: Add `query_patient_history`, `assess_treatment_risk`, `generate_referral_letter` tools so the agent can produce complete clinical documents
+- **Streaming Responses**: Switch to Server-Sent Events (SSE) so the frontend can display the agent's reasoning steps as they appear in real-time
+
+### Clinical Features
+- **Live Data Integration**: Replace any remaining hardcoded demo values with real patient data from connected dental practice management systems
+- **Automated Treatment Progress Tracking**: Flag patients whose PAR scores are not improving at the expected clinical rate
+- **Multi-Institution Support**: Extend RBAC to support hospital networks with federated patient record access
+- **Dental Records Integration**: Connect with DICOM and HL7 FHIR standards for seamless integration with hospital systems
+
+### Platform Improvements
+- **Mobile-Responsive UI**: Adapt the clinical dashboard for tablet use in clinical settings
+- **PDF Export with AI Annotations**: Include the agent's clinical summary directly in the printable PDF report
+- **Audit Trail Integration for Agent**: Log each agent analysis to the existing audit trail with full reasoning trace for medical-legal compliance
+
+---
+
+## 🔄 Pivots from Original Proposal
+
+The core concept — automating PAR Index calculation from 3D dental scans — remains unchanged from our original proposal. The following adjustments were made during development:
+
+| Area | Original Plan | Actual Implementation | Justification |
+|---|---|---|---|
+| **Storage** | PostgreSQL only | PostgreSQL + SQLite hybrid | SQLite used for local development; PostgreSQL in production Docker — eliminates environment friction for evaluators |
+| **3D Scan Upload** | Direct S3 upload | Presigned URL + fallback local | Allows the platform to work without AWS credentials; gracefully degrades to local file storage |
+| **Authentication** | JWT only | JWT + Google OAuth | Google OAuth significantly reduces registration friction for clinical users |
+| **AI Component** | ML landmark extraction only | ML pipeline **+** Google Gemini AI Agent for clinical analysis | We added the agent layer to provide actionable clinical intelligence on top of the raw PAR scores — a natural extension of the original vision |
+| **Model Management** | Static ML model | Hot-swappable model versioning via Admin UI | Allows iterative ML model improvement without server restarts, which is critical for a clinical production system |
+
+---
+
+## 📄 License
+
+This project is licensed under the **MIT License**.
+
+```
+MIT License
+
+Copyright (c) 2026 OrthoPAR Team — University of Peradeniya
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 ```

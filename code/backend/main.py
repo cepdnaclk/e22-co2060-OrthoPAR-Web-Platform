@@ -10,6 +10,7 @@ from datetime import datetime, timezone
 
 from app.routes import analysis
 from app.routes import admin as admin_router
+from app.routes import agent as agent_router
 
 Base.metadata.create_all(bind=engine)
 
@@ -86,6 +87,7 @@ def read_root():
 
 app.include_router(analysis.router, prefix="/api")
 app.include_router(admin_router.router, prefix="/api")
+app.include_router(agent_router.router, prefix="/api")
 
 MAX_FILE_SIZE = 50 * 1024 * 1024  # 50 MB
 ALLOWED_EXTENSIONS = {".stl", ".obj"}

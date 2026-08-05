@@ -1,0 +1,439 @@
+/* ─── AgentReport Panel (Light Theme) ─── */
+
+.agent-report-panel {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  margin-top: 24px;
+  font-family: inherit;
+}
+
+/* ── Header ── */
+.agent-panel-header {
+  background: #f8fafc;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.agent-panel-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #0f172a;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.agent-icon {
+  font-size: 20px;
+}
+
+.agent-panel-subtitle {
+  font-size: 12px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+/* ── Idle State ── */
+.agent-idle {
+  padding: 32px 24px;
+  text-align: center;
+}
+
+.agent-idle-description {
+  color: #475569;
+  font-size: 14px;
+  line-height: 1.5;
+  max-width: 500px;
+  margin: 0 auto 20px;
+}
+
+.agent-tool-pills {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.agent-pill {
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  color: #475569;
+  padding: 6px 12px;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.agent-run-btn {
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.agent-run-btn:hover {
+  background: #1d4ed8;
+}
+
+/* ── Loading State ── */
+.agent-loading {
+  padding: 40px 24px;
+  text-align: center;
+}
+
+.agent-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #e2e8f0;
+  border-top: 3px solid #2563eb;
+  border-radius: 50%;
+  animation: agentSpin 1s linear infinite;
+  margin: 0 auto 16px;
+}
+
+@keyframes agentSpin {
+  to { transform: rotate(360deg); }
+}
+
+.agent-loading-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 16px;
+}
+
+.agent-loading-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 320px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.agent-loading-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #94a3b8;
+}
+
+.agent-loading-step.active {
+  color: #334155;
+  font-weight: 500;
+}
+
+.agent-loading-step.done {
+  color: #10b981;
+}
+
+.agent-step-dot {
+  font-size: 12px;
+  min-width: 14px;
+}
+
+/* ── Error State ── */
+.agent-error {
+  padding: 32px 24px;
+  text-align: center;
+}
+
+.agent-error-icon {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.agent-error-msg {
+  color: #ef4444;
+  font-size: 14px;
+  margin-bottom: 16px;
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.agent-retry-btn {
+  background: #ffffff;
+  border: 1px solid #ef4444;
+  color: #ef4444;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.agent-retry-btn:hover {
+  background: #fef2f2;
+}
+
+/* ── Results ── */
+.agent-results {
+  padding: 20px;
+}
+
+.agent-priority-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  border: 1px solid transparent;
+}
+
+.priority-high { background: #fef2f2; border-color: #fecaca; }
+.priority-moderate { background: #fefce8; border-color: #fef08a; }
+.priority-routine { background: #ecfdf5; border-color: #a7f3d0; }
+
+.agent-priority-icon { font-size: 24px; }
+.agent-priority-label { font-size: 15px; font-weight: 600; color: #0f172a; }
+.agent-priority-desc { font-size: 13px; color: #475569; margin-top: 2px; }
+.agent-model-tag {
+  margin-left: auto;
+  font-size: 11px;
+  color: #2563eb;
+  background: #eff6ff;
+  padding: 4px 10px;
+  border-radius: 12px;
+  border: 1px solid #bfdbfe;
+}
+
+/* Flagged Summary */
+.agent-flagged-summary {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+}
+.agent-flagged-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #ef4444;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+.agent-flagged-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.agent-flagged-chip {
+  background: #ffffff;
+  border: 1px solid #fca5a5;
+  color: #ef4444;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Section Title */
+.agent-section-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 6px;
+}
+
+/* Tool Card */
+.agent-tool-list { display: flex; flex-direction: column; gap: 8px; }
+.agent-tool-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.agent-tool-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: #f8fafc;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s;
+}
+.agent-tool-header:hover { background: #f1f5f9; }
+.agent-step-badge {
+  font-size: 11px;
+  font-weight: 600;
+  background: #e2e8f0;
+  color: #475569;
+  padding: 3px 8px;
+  border-radius: 12px;
+}
+.agent-tool-name { font-size: 13px; font-weight: 500; color: #334155; flex: 1; }
+.agent-expand-icon { font-size: 10px; color: #94a3b8; }
+.agent-tool-body {
+  border-top: 1px solid #e2e8f0;
+  padding: 16px;
+  background: #ffffff;
+}
+
+/* Tool Body Results */
+.agent-result { font-size: 13px; color: #334155; }
+.agent-result-label { font-size: 11px; text-transform: uppercase; color: #64748b; margin-bottom: 4px; font-weight: 600; }
+.agent-classification { font-size: 14px; font-weight: 600; color: #0f172a; }
+
+.agent-severity-header { font-size: 12px; font-weight: 600; margin-bottom: 6px; margin-top: 12px;}
+.severity-critical { color: #dc2626; }
+.severity-moderate { color: #d97706; }
+.severity-normal { color: #059669; }
+
+.agent-component-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  border-radius: 6px;
+  margin-bottom: 4px;
+  color: #1e293b;
+  font-size: 13px;
+}
+.severity-critical-bg { background: #fef2f2; border: 1px solid #fee2e2; }
+.severity-moderate-bg { background: #fffbeb; border: 1px solid #fef3c7; }
+.severity-normal-bg { background: #ecfdf5; border: 1px solid #d1fae5; }
+
+.agent-score-chip {
+  font-size: 11px;
+  color: #475569;
+  background: #ffffff;
+  padding: 2px 6px;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+}
+.agent-flagged-count { margin-top: 12px; font-size: 12px; color: #64748b; font-weight: 500; }
+
+/* Guidance Result */
+.agent-guidance-header { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.agent-component-tag { font-size: 14px; font-weight: 600; color: #0f172a; }
+.agent-severity-pill { font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 12px; text-transform: uppercase; }
+.pill-severe { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
+.pill-moderate { background: #fffbeb; color: #d97706; border: 1px solid #fde68a; }
+
+.agent-guidance-row { margin-bottom: 12px; }
+.agent-guidance-label { font-size: 11px; font-weight: 600; color: #64748b; text-transform: uppercase; margin-bottom: 4px; }
+.agent-guidance-text { font-size: 13px; color: #334155; line-height: 1.5; }
+.agent-urgency-tag {
+  display: inline-block;
+  background: #f1f5f9;
+  color: #475569;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+/* Missing classes for Draft Clinical Summary */
+.agent-mini-stat {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 10px 16px;
+  border-radius: 8px;
+  flex: 1;
+  text-align: center;
+}
+.agent-mini-val {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0f172a;
+}
+.agent-mini-label {
+  font-size: 11px;
+  color: #64748b;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+.agent-priority-chip {
+  display: inline-block;
+  background: #eff6ff;
+  color: #2563eb;
+  border: 1px solid #bfdbfe;
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Final Summary */
+.agent-final-summary {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+.agent-summary-pre {
+  font-family: inherit;
+  font-size: 13px;
+  color: #334155;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  margin: 0;
+}
+.agent-rerun-btn {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #475569;
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.agent-rerun-btn:hover { background: #f1f5f9; }
+
+/* Rate limit cooldown */
+.agent-cooldown-ring {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 12px;
+}
+.agent-cooldown-svg { transform: rotate(-90deg); width: 100%; height: 100%; }
+.agent-cooldown-track { fill: none; stroke: #f1f5f9; stroke-width: 3; }
+.agent-cooldown-fill {
+  fill: none;
+  stroke: #ef4444;
+  stroke-width: 3;
+  stroke-dasharray: 113;
+  animation: agentCooldown linear forwards;
+}
+.agent-cooldown-number {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 700;
+  color: #ef4444;
+}
+.agent-cooldown-label { font-size: 12px; color: #94a3b8; }
+@keyframes agentCooldown { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 113; } }
